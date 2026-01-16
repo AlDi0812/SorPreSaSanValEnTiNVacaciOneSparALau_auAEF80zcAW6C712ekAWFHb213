@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>❤️ Will you be my Valentine? ❤️</title>
+
+  <style>
+    :root{
+      --bg1:#0f0012;
+      --bg2:#260022;
+      --card: rgba(255,255,255,0.10);
+      --stroke: rgba(255,255,255,0.16);
+      --text: rgba(255,255,255,0.94);
+      --muted: rgba(255,255,255,0.72);
+      --accent:#ff5c8a;
+      --accent2:#ffb3c8;
+      --shadow: 0 22px 70px rgba(0,0,0,0.45);
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      color:var(--text);
+      font-family: system-ui, -apple-system, Arial, sans-serif;
+      background:
+        radial-gradient(900px 600px at 30% 10%, rgba(255,92,138,0.18), transparent 60%),
+        radial-gradient(700px 500px at 80% 90%, rgba(255,179,200,0.12), transparent 60%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      display:grid;
+      place-items:center;
+    }
+
+    /* Kerzenlicht */
+    .candle{
+      position:fixed;
+      inset:-20%;
+      pointer-events:none;
+      background:
+        radial-gradient(260px 200px at 25% 80%, rgba(255,180,120,0.20), transparent 70%),
+        radial-gradient(320px 240px at 75% 75%, rgba(255,200,140,0.16), transparent 72%);
+      animation:flicker 4s ease-in-out infinite;
+      opacity:0.75;
+    }
+    @keyframes flicker{
+      0%{opacity:.7} 50%{opacity:.82} 100%{opacity:.7}
+    }
+
+    .card{
+      width:min(720px,92vw);
+      background:var(--card);
+      border:1px solid var(--stroke);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      padding:20px;
+      text-align:center;
+      backdrop-filter: blur(10px);
+    }
+
+    h1{
+      margin:0;
+      font-size:clamp(28px,6vw,44px);
+    }
+
+    .sub{
+      margin:10px 0 18px;
+      color:var(--muted);
+      font-size:clamp(14px,4vw,16px);
+    }
+
+    .timer{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:10px;
+    }
+    .box{
+      background:rgba(255,255,255,0.08);
+      border-radius:18px;
+      padding:12px 8px;
+    }
+    .num{
+      font-size:clamp(20px,5vw,32px);
+      font-weight:800;
+    }
+    .lab{
+      font-size:12px;
+      color:rgba(255,255,255,.7);
+    }
+
+    .actions{
+      margin-top:16px;
+      display:flex;
+      justify-content:center;
+    }
+
+    /* Spotify Button */
+    .spotifybtn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:10px 22px;
+      border-radius:999px;
+      min-width:200px;
+      font-size:15px;
+      font-weight:700;
+      cursor:pointer;
+      border:none;
+
+      background: linear-gradient(135deg, #ff5c8a, #ffb3c8);
+      color:#1a0012;
+
+      box-shadow:
+        0 0 0 rgba(255,92,138,0),
+        0 6px 18px rgba(255,92,138,0.35);
+
+      animation: glowPulse 3.5s ease-in-out infinite;
+      transition: transform .1s ease;
+    }
+    .spotifybtn:hover{ transform: translateY(-1px); }
+    .spotifybtn:active{ transform: scale(0.98); }
+
+    @keyframes glowPulse {
+      0%   { box-shadow: 0 0 0 rgba(255,92,138,0), 0 6px 18px rgba(255,92,138,0.35); }
+      50%  { box-shadow: 0 0 18px rgba(255,92,138,0.55), 0 10px 28px rgba(255,92,138,0.45); }
+      100% { box-shadow: 0 0 0 rgba(255,92,138,0), 0 6px 18px rgba(255,92,138,0.35); }
+    }
+
+    img{
+      margin-top:18px;
+      width:100%;
+      border-radius:18px;
+      box-shadow:0 16px 40px rgba(0,0,0,.35);
+    }
+
+    .love{
+      margin-top:16px;
+      font-size:clamp(16px,4.5vw,20px);
+      line-height:1.5;
+      color:rgba(255,255,255,.85);
+    }
+
+    .hint{
+      margin-top:8px;
+      font-size:13px;
+      color:rgba(255,255,255,.6);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="candle"></div>
+
+  <div class="card">
+    <h1>Will you be my Valentine? ❤️</h1>
+    <p class="love">Aber... Können wir das auf den 12.03. vertagen?</p>
+    <p class="love">Ich habe schonmal einen Wecker gestellt 🫣</p>
+
+
+    <div class="timer">
+      <div class="box"><div class="num" id="d">–</div><div class="lab">Tage</div></div>
+      <div class="box"><div class="num" id="h">–</div><div class="lab">Stunden</div></div>
+      <div class="box"><div class="num" id="m">–</div><div class="lab">Minuten</div></div>
+      <div class="box"><div class="num" id="s">–</div><div class="lab">Sekunden</div></div>
+    </div>
+
+    <div class="actions">
+      <button class="spotifybtn" onclick="openSpotify()">🎵 Bisschen Urlaubsstimmung?</button>
+    </div>
+
+
+    <p class="love">
+      Ich freu mich schon riesig dich endlich wiederzusehen! 🥰
+    </p>
+
+    <img src="sorpresa.jpg" alt="☀️🌊🐚 So dann bitte am Strand von Nicaragua 🏝️🍹😉">
+  </div>
+
+  <script>
+    /* ⏰ Countdown */
+    const ziel = new Date("2026-03-12T23:05:00");
+    const d=document.getElementById("d"),
+          h=document.getElementById("h"),
+          m=document.getElementById("m"),
+          s=document.getElementById("s");
+
+    function pad(n){return String(n).padStart(2,"0");}
+
+    function tick(){
+      const diff = ziel - new Date();
+      if(diff<=0){
+        d.textContent="0";h.textContent="00";m.textContent="00";s.textContent="00";
+        return;
+      }
+      const t=Math.floor(diff/1000);
+      d.textContent=Math.floor(t/86400);
+      h.textContent=pad(Math.floor(t%86400/3600));
+      m.textContent=pad(Math.floor(t%3600/60));
+      s.textContent=pad(t%60);
+    }
+    setInterval(tick,1000); tick();
+
+    /* 🎵 Spotify App versuchen → Web Fallback */
+    function openSpotify(){
+      // Versuch: Spotify Desktop / Mobile App
+      window.location.href = "spotify:playlist:5y0ZhnVxuI6IBpnSFsXqOn";
+
+      // Fallback: Spotify Web
+      setTimeout(() => {
+        window.open(
+          "https://open.spotify.com/playlist/5y0ZhnVxuI6IBpnSFsXqOn",
+          "_blank"
+        );
+      }, 700);
+    }
+  </script>
+</body>
+</html>
